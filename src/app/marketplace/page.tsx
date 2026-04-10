@@ -4,9 +4,9 @@ import Footer from "@/components/Footer";
 
 export default function MarketplacePage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#07070f] via-[#0f0f1a] to-[#07070f]">
+    <main className="min-h-screen bg-ebay-bg">
       <Navbar />
-      <div className="pt-24">
+      <div className="pt-4">
         <MarketplaceView />
       </div>
       <Footer />

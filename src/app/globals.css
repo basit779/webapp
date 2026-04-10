@@ -3,9 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 7, 7, 15;
-  --background-end-rgb: 15, 15, 26;
+  --ebay-blue: #0064d2;
+  --ebay-blue-dark: #004fa0;
+  --ebay-red: #e53238;
+  --ebay-yellow: #f5af02;
+  --ebay-green: #86b817;
+  --ebay-bg: #f7f7f7;
+  --ebay-surface: #ffffff;
+  --ebay-border: #e5e5e5;
+  --ebay-text: #191919;
+  --ebay-text-muted: #707070;
 }
 
 * {
@@ -18,12 +25,9 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--background-start-rgb)),
-    rgb(var(--background-end-rgb))
-  );
-  color: rgb(var(--foreground-rgb));
+  background-color: var(--ebay-bg);
+  color: var(--ebay-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 a {
@@ -33,28 +37,108 @@ a {
 
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f0f1a;
+  background: #f1f1f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #6366f1;
+  background: #c1c1c1;
   border-radius: 3px;
 }
-
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
 }
 
-.glow {
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--ebay-blue);
+  outline-offset: 2px;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+/* Card hover lift */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 936px 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Countdown pulse */
+@keyframes countdown-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.countdown-pulse {
+  animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+/* Banner slide */
+@keyframes banner-ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+
+/* Gradient text utility */
+.text-ebay-gradient {
+  background: linear-gradient(90deg, var(--ebay-blue), #0096e6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Trust strip icon bg */
+.trust-icon {
+  background: linear-gradient(135deg, #e8f4fd, #d0e8ff);
+  border-radius: 50%;
+  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Badge utilities */
+.badge-deal {
+  background: var(--ebay-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badge-new {
+  background: var(--ebay-green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Smooth section reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }

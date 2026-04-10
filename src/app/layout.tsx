@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NeoBay - The Future of Commerce",
-  description: "A stunning 3D e-commerce marketplace where you can bid and buy extraordinary items.",
+  title: "eBay - Shop with confidence",
+  description: "Buy and sell electronics, cars, fashion, collectibles, sporting goods, digital cameras, baby items, coupons, and everything else on eBay, the world's online marketplace.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
