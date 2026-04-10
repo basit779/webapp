@@ -1,16 +1,18 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import CategoryGrid from "@/components/CategoryGrid";
 import FeaturedProducts from "@/components/FeaturedProducts";
-import StatsSection from "@/components/StatsSection";
+import TrustStrip from "@/components/TrustStrip";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#07070f] via-[#0f0f1a] to-[#07070f]">
+    <main className="min-h-screen bg-ebay-bg">
       <Navbar />
       <HeroSection />
-      <StatsSection />
+      <CategoryGrid />
       <FeaturedProducts />
+      <TrustStrip />
       <Footer />
     </main>
   );
